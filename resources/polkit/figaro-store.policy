@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+    "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+    "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+
+<!--
+  Figaro Store — Polkit policy
+  Instalar en: /usr/share/polkit-1/actions/org.figarostore.policy
+  O bien:      /etc/polkit-1/actions/org.figarostore.policy
+-->
+
+<policyconfig>
+
+  <vendor>Figaro Store</vendor>
+  <vendor_url>https://github.com/figar-software/figaro-store</vendor_url>
+
+  <!-- ── APT: instalar paquetes ─────────────────────────────────────── -->
+  <action id="org.figarostore.apt.install">
+    <description>Instalar paquetes APT</description>
+    <description xml:lang="en">Install APT packages</description>
+    <message>Figaro Store necesita privilegios para instalar paquetes APT.</message>
+    <message xml:lang="en">Figaro Store requires privileges to install APT packages.</message>
+    <icon_name>software-update-available</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt-get</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+  <!-- ── APT: eliminar paquetes ─────────────────────────────────────── -->
+  <action id="org.figarostore.apt.remove">
+    <description>Eliminar paquetes APT</description>
+    <description xml:lang="en">Remove APT packages</description>
+    <message>Figaro Store necesita privilegios para eliminar paquetes APT.</message>
+    <message xml:lang="en">Figaro Store requires privileges to remove APT packages.</message>
+    <icon_name>edit-delete</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt-get</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+  <!-- ── APT: refrescar índices (apt-get update) ────────────────────── -->
+  <action id="org.figarostore.apt.refresh">
+    <description>Actualizar los índices de repositorios APT</description>
+    <description xml:lang="en">Refresh APT repository indexes</description>
+    <message>Figaro Store necesita privilegios para refrescar los repositorios APT.</message>
+    <message xml:lang="en">Figaro Store requires privileges to refresh APT repositories.</message>
+    <icon_name>view-refresh</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/apt-get</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+
+</policyconfig>
